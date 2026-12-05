@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMILE n’ SHINE — Clinic Management</title>
+<style>
+:root{--navy:#142d4e;--navy2:#1b3d60;--teal:#0d9488;--teal2:#0f766e;--mint:#e5f7f4;--bg:#f4f7fb;--white:#fff;--text:#182b42;--muted:#718096;--line:#e5ebf2;--blue:#3478c8;--amber:#d97706;--red:#dc5656;--green:#16845b;--shadow:0 8px 26px rgba(23,48,76,.06);--radius:16px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:248px;background:var(--navy);color:#eaf3fc;padding:24px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:0 9px 28px}.brand-mark{width:40px;height:40px;background:#19a99c;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:23px;font-weight:800}.brand-name{font-size:17px;font-weight:750;letter-spacing:-.3px}.brand-sub{font-size:11px;color:#9fb5cb;margin-top:3px}.nav-label{font-size:10px;font-weight:800;letter-spacing:1.4px;color:#8fa7c1;padding:13px 12px 9px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{border:0;background:transparent;color:#b9cadd;text-align:left;border-radius:10px;padding:12px;display:flex;gap:12px;align-items:center;font-weight:600;transition:.15s}.nav button:hover{background:#203f61;color:#fff}.nav button.active{background:#0e817d;color:#fff;box-shadow:inset 3px 0 #6de1d5}.nav .ico{width:19px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto;border-top:1px solid #2a4664;padding:18px 7px 0}.profile-mini{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:#d9f2ee;color:#087d75;display:grid;place-items:center;font-weight:800;flex-shrink:0}.profile-mini strong{display:block;font-size:12px}.profile-mini small{color:#a9bfd3;font-size:11px}.main{min-width:0;flex:1}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:18px}.breadcrumb{color:var(--muted);font-size:12px}.topbar-title{font-size:18px;font-weight:750;margin-top:4px}.top-actions{display:flex;align-items:center;gap:12px}.search{position:relative}.search input{width:230px;border:1px solid var(--line);background:#f8fafc;padding:10px 13px 10px 35px;border-radius:10px;outline:none}.search span{position:absolute;left:12px;top:9px;color:#8795a6}.icon-btn{width:39px;height:39px;border:1px solid var(--line);background:#fff;border-radius:11px;color:#52667c;font-size:17px}.content{padding:28px 32px 42px;max-width:1600px;margin:auto}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:24px}.page-head h1{font-size:25px;letter-spacing:-.7px;margin:0 0 7px;color:var(--navy)}.page-head p{margin:0;color:var(--muted);font-size:13px}.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}.btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:var(--teal2)}.btn-outline{border:1px solid var(--line);background:#fff;color:#40536a}.btn-soft{background:var(--mint);color:var(--teal2)}.btn-danger{background:#fff0f0;color:var(--red)}.btn-sm{padding:7px 10px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.stat-card,.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.stat-card{padding:19px;position:relative;overflow:hidden}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:18px}.stat-num{font-size:27px;font-weight:800;letter-spacing:-.8px;margin:14px 0 7px;color:var(--navy)}.stat-note{font-size:11px;color:var(--muted)}.stat-note b{color:var(--green)}.grid-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:18px}.panel{padding:20px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel-head h2{font-size:15px;margin:0;color:var(--navy)}.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.text-link{border:0;background:none;color:var(--teal2);font-size:12px;font-weight:750}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8492a3;font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:800;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #eef2f6;font-size:12px}tbody tr:last-child td{border-bottom:0}.person{display:flex;align-items:center;gap:9px}.person .avatar{width:31px;height:31px;font-size:10px}.person strong{display:block;font-size:12px}.person small{color:var(--muted);font-size:10px}.status{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:750}.status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.s-confirmed,.s-paid,.s-completed,.s-active{color:#13805c;background:#e4f7ed}.s-pending,.s-scheduled{color:#a76508;background:#fff4db}.s-cancelled,.s-overdue{color:#c34444;background:#ffeded}.s-inprogress{color:#2569ae;background:#eaf3ff}.appointment-list{display:flex;flex-direction:column;gap:12px}.appointment{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #edf1f5;border-radius:12px}.timebox{background:#e9f7f5;color:#0d7770;border-radius:9px;text-align:center;padding:8px 9px;min-width:55px}.timebox strong{display:block;font-size:13px}.timebox small{font-size:9px;font-weight:700}.appt-info{flex:1;min-width:0}.appt-info strong{display:block;font-size:12px;margin:1px 0 5px}.appt-info small{display:block;color:var(--muted);font-size:11px}.appt-tag{font-size:10px;color:var(--teal2);background:var(--mint);padding:5px 7px;border-radius:7px}.bar-chart{height:180px;display:flex;align-items:flex-end;gap:13px;padding:14px 3px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;height:100%;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:7px}.bar{width:min(34px,70%);border-radius:7px 7px 2px 2px;background:#a4e3dc;min-height:8px;transition:height .25s}.bar.current{background:var(--teal)}.bar-col small{font-size:10px;color:var(--muted)}.chart-legend{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:11px;color:var(--muted)}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:6px}.section-gap{margin-top:18px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.field-search{min-width:200px;flex:1;position:relative}.field-search input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;outline:none}.select{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#40536a;outline:none}.empty{padding:35px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--navy);margin:8px}.page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.info-card{padding:18px;border:1px solid var(--line);border-radius:13px}.info-card h3{font-size:13px;margin:0 0 12px;color:var(--navy)}.info-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f0f3f7;font-size:12px}.info-row:last-child{border:0}.info-row span{color:var(--muted)}.calendar-tools{display:flex;align-items:center;gap:8px}.calendar-title{font-weight:800;color:var(--navy);min-width:120px;text-align:center}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line);border-radius:10px;overflow:hidden}.cal-head{padding:11px 5px;background:#f7fafc;color:#7d8b9c;font-size:10px;font-weight:800;text-align:center}.cal-cell{min-height:105px;padding:7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}.cal-day{font-size:11px;color:#718096;margin-bottom:6px}.cal-day.today{background:var(--teal);color:#fff;border-radius:50%;width:23px;height:23px;display:grid;place-items:center}.cal-event{display:block;font-size:9px;padding:5px;margin:4px 0;border-radius:5px;background:#e4f6f3;color:#0b7169;white-space:normal;line-height:1.35}.cal-event.blue{background:#eaf2ff;color:#2b62a0}.cal-event.gold{background:#fff4dd;color:#9a650b}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.form-field{display:flex;flex-direction:column;gap:6px}.form-field.full{grid-column:1/-1}
+.patient-record-form .form-grid{gap:12px 16px}.patient-record-form .form-field label{font-size:12px}.patient-record-form textarea{min-height:62px}.patient-record-form input[name='regdNo']{max-width:150px;letter-spacing:3px;font-weight:700;border:1px solid #9ab6a7;border-radius:5px;background:#fff;padding:9px}.patient-record-form .form-field:has(textarea){grid-column:1/-1}.form-field label{font-size:11px;font-weight:750;color:#53677d}.form-field input,.form-field select,.form-field textarea{border:1px solid #dce5ed;border-radius:9px;padding:10px 11px;background:#fff;outline:none;min-width:0}.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:#43bdb2;box-shadow:0 0 0 3px #e2f7f4}.form-field textarea{min-height:80px;resize:vertical}.modal-backdrop{position:fixed;inset:0;background:rgba(13,32,52,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal-backdrop.open{display:flex}.modal{width:min(640px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 25px 80px #071a2b44}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 23px;border-bottom:1px solid var(--line)}.modal-head h2{font-size:17px;margin:0}.modal-body{padding:22px}.modal-foot{padding:16px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.close{border:0;background:#f2f5f8;border-radius:9px;width:31px;height:31px;font-size:18px;color:#64748b}.toast{position:fixed;right:24px;bottom:24px;z-index:40;padding:13px 17px;background:#173b54;color:#fff;border-radius:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.notice{background:#eff8ff;border:1px solid #d6eafc;border-radius:11px;padding:12px 14px;color:#456780;font-size:11px;line-height:1.5;margin-bottom:16px}.profile-hero{display:flex;align-items:center;gap:14px;background:#f3fbfa;border-radius:13px;padding:16px;margin-bottom:18px}.profile-hero .avatar{width:52px;height:52px;font-size:16px}.profile-hero h3{margin:0 0 4px;font-size:16px}.profile-hero p{margin:0;color:var(--muted);font-size:11px}.pill-tabs{display:flex;gap:6px;background:#f4f7fa;border-radius:10px;padding:4px;margin-bottom:16px}.pill-tabs button{flex:1;border:0;background:transparent;border-radius:7px;padding:9px;font-size:11px;font-weight:750;color:#6c7d8f}.pill-tabs button.active{background:#fff;color:var(--teal2);box-shadow:0 2px 7px #1e3a5a0d}.money{font-weight:800;color:var(--navy)}.muted{color:var(--muted)}.mobile-menu{display:none}
+@media(max-width:1100px){.sidebar{width:218px}.content{padding:24px 20px}.topbar{padding:0 20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-main{grid-template-columns:1fr}.search input{width:190px}}
+@media(max-width:760px){.sidebar{position:fixed;left:-260px;top:0;bottom:0;z-index:30;transition:left .2s;width:248px}.sidebar.mobile-open{left:0}.mobile-menu{display:inline-grid;place-items:center}.topbar{height:68px;padding:0 14px}.content{padding:21px 14px}.topbar-title{font-size:15px}.search{display:none}.top-actions{gap:7px}.page-head{align-items:flex-start}.page-head h1{font-size:22px}.stats{gap:10px}.stat-card{padding:14px}.stat-num{font-size:23px}.page-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.cal-cell{min-height:80px;padding:4px}.cal-event{font-size:8px;padding:3px}.panel{padding:14px}.hide-mobile{display:none}}
+
+.modal:has(.pill-tabs){width:min(940px,100%)}
+.ledger-head{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.ledger-head div{background:#eaf5ed;border:1px solid #cfe3d5;border-radius:10px;padding:10px 12px}
+.ledger-head small{display:block;font:700 10px Georgia,serif;letter-spacing:.6px;text-transform:uppercase;color:#4f7a68;margin-bottom:4px}
+.ledger-head strong{font-size:15px;color:#173b31}
+.ledger-head .due strong{color:var(--amber)}
+.ledger-wrap{overflow-x:auto;border:1px solid #9ab6a7;border-radius:6px}
+.ledger-table{width:100%;border-collapse:collapse;white-space:normal;background:#f3faf5;min-width:640px}
+.ledger-table th{background:#d5e6da;color:#26483b;font:700 12px Georgia,serif;text-transform:none;letter-spacing:0;text-align:center;padding:9px 8px;border:1px solid #9ab6a7}
+.ledger-table td{border:1px solid #b7cdbf;padding:9px 8px;font-size:12px;vertical-align:middle;text-align:center}
+.ledger-table td.l{text-align:left}
+.ledger-table tbody tr:nth-child(even){background:#e8f3ec}
+.ledger-table tfoot td{background:#d5e6da;font-weight:800;border-color:#9ab6a7}
+.ledger-add{display:grid;grid-template-columns:110px 1.6fr 90px 90px 90px 1fr;gap:8px;margin-top:14px;align-items:end}
+.ledger-add label{display:block;font-size:10px;font-weight:750;color:#53677d;margin-bottom:4px}
+.ledger-add input{width:100%;border:1px solid #dce5ed;border-radius:8px;padding:8px;outline:none;min-width:0}
+.ledger-add input:focus{border-color:#43bdb2;box-shadow:0 0 0 3px #e2f7f4}
+.ledger-actions{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
+@media(max-width:760px){.ledger-head{grid-template-columns:repeat(2,minmax(0,1fr))}.ledger-add{grid-template-columns:1fr 1fr}}
+
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.chart-cat{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:#fff}
+.chart-cat h3{margin:0 0 10px;font-size:13px;color:var(--navy);display:flex;gap:8px;align-items:center}
+.chart-cat h3 span{background:var(--mint);color:var(--teal2);border-radius:7px;font-size:11px;padding:3px 7px}
+.chart-item{display:block;width:100%;text-align:left;border:0;background:transparent;padding:8px 9px;border-radius:8px;font-size:12px;color:#40536a}
+.chart-item:hover{background:var(--mint);color:var(--teal2)}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">✚</div><div><div class="brand-name">SMILE n’ SHINE</div><div class="brand-sub">CLINIC MANAGEMENT</div></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span> Dashboard</button>
+    <button data-page="patients"><span class="ico">♙</span> Patients</button>
+    <button data-page="appointments"><span class="ico">▦</span> Appointments</button>
+    <button data-page="treatments"><span class="ico">✚</span> Treatments & Rx</button>
+    <button data-page="billing"><span class="ico">▤</span> Billing & Payments</button>
+    <button data-page="reports"><span class="ico">▥</span> Reports</button>
+    <button data-page="messages"><span class="ico">✉</span> Messages</button>
+  </nav>
+  <div class="nav-label">ADMINISTRATION</div>
+  <nav class="nav">
+    <button data-page="doctors"><span class="ico">♧</span> Dentists & Schedules</button>
+    <button data-page="users"><span class="ico">⚙</span> Users & Settings</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="profile-mini"><div class="avatar">AD</div><div><strong>Alex Morgan</strong><small>Clinic Administrator</small></div></div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="mobileMenu">☰</button><div><div class="breadcrumb">SMILE n’ SHINE / <span id="crumb">Dashboard</span></div><div class="topbar-title" id="topTitle">Clinic overview</div></div></div>
+  <div class="top-actions"><div class="search"><span>⌕</span><input id="globalSearch" placeholder="Search patients, appointments…"></div><button class="icon-btn" id="notifBtn" title="Notifications">♧</button><div class="avatar">AD</div></div>
+</header>
+<div class="content" id="content"></div>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h2 id="modalTitle">Add record</h2><button class="close" id="modalClose" aria-label="Close">×</button></div><form id="modalForm"><div class="modal-body" id="modalBody"></div><div class="modal-foot"><button type="button" class="btn btn-outline" id="modalCancel">Cancel</button><button type="submit" class="btn btn-primary" id="modalSave">Save record</button></div></form></div></div>
+<datalist id="chartList"></datalist>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const today=new Date(); const iso=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const plusDays=n=>{let d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const fmtDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—';
+const money=n=>'৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:0});
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials=s=>String(s||'?').split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const uid=prefix=>prefix+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+const defaults={
+ patients:[
+ {id:'PT-1001',name:'Olivia Rhye',phone:'+880 1712-345678',email:'olivia@example.com',age:29,gender:'Female',blood:'O+',date:plusDays(-18),status:'Active',history:'No known allergies. Routine dental checkups.'},
+ {id:'PT-1002',name:'Phoenix Baker',phone:'+880 1811-223344',email:'phoenix@example.com',age:35,gender:'Male',blood:'A+',date:plusDays(-14),status:'Active',history:'Reports sensitivity to cold drinks.'},
+ {id:'PT-1003',name:'Lana Steiner',phone:'+880 1912-556677',email:'lana@example.com',age:24,gender:'Female',blood:'B+',date:plusDays(-8),status:'Active',history:'Previous filling on lower molar.'},
+ {id:'PT-1004',name:'Demi Wilkinson',phone:'+880 1610-987654',email:'demi@example.com',age:42,gender:'Female',blood:'AB+',date:plusDays(-5),status:'Active',history:'Blood pressure should be checked before procedure.'},
+ {id:'PT-1005',name:'Candice Wu',phone:'+880 1511-667788',email:'candice@example.com',age:31,gender:'Female',blood:'O-',date:plusDays(-2),status:'Active',history:'No known allergies.'},
+ {id:'PT-1006',name:'Natali Craig',phone:'+880 1312-778899',email:'natali@example.com',age:27,gender:'Female',blood:'A-',date:plusDays(-1),status:'Active',history:'Routine cleaning requested.'}],
+ doctors:[{id:'DR-01',name:'Dr. Sarah Chen',specialty:'General Dentistry',phone:'+880 1700-000001',schedule:'Sun–Thu · 9:00 AM–5:00 PM',status:'Active'},{id:'DR-02',name:'Dr. James Wilson',specialty:'Orthodontics',phone:'+880 1700-000002',schedule:'Sun–Wed · 10:00 AM–6:00 PM',status:'Active'},{id:'DR-03',name:'Dr. Amina Rahman',specialty:'Oral Surgery',phone:'+880 1700-000003',schedule:'Mon–Thu · 9:00 AM–3:00 PM',status:'Active'}],
+ appointments:[
+ {id:'AP-2001',patientId:'PT-1001',patient:'Olivia Rhye',doctor:'Dr. Sarah Chen',date:iso(today),time:'09:00',type:'Dental Checkup',status:'Confirmed',notes:''},
+ {id:'AP-2002',patientId:'PT-1002',patient:'Phoenix Baker',doctor:'Dr. James Wilson',date:iso(today),time:'10:30',type:'Orthodontic Consultation',status:'Confirmed',notes:''},
+ {id:'AP-2003',patientId:'PT-1003',patient:'Lana Steiner',doctor:'Dr. Sarah Chen',date:iso(today),time:'11:30',type:'Tooth Filling',status:'Pending',notes:''},
+ {id:'AP-2004',patientId:'PT-1004',patient:'Demi Wilkinson',doctor:'Dr. Amina Rahman',date:plusDays(1),time:'14:00',type:'Oral Examination',status:'Confirmed',notes:''},
+ {id:'AP-2005',patientId:'PT-1005',patient:'Candice Wu',doctor:'Dr. Sarah Chen',date:plusDays(1),time:'15:00',type:'Teeth Cleaning',status:'Pending',notes:''},
+ {id:'AP-2006',patientId:'PT-1006',patient:'Natali Craig',doctor:'Dr. James Wilson',date:plusDays(2),time:'10:00',type:'Follow-up',status:'Confirmed',notes:''}],
+ treatments:[
+ {id:'TR-3001',patientId:'PT-1001',patient:'Olivia Rhye',doctor:'Dr. Sarah Chen',date:plusDays(-2),diagnosis:'Dental caries',treatment:'Composite filling',prescription:'As directed by dentist',notes:'Review in 6 months.'},
+ {id:'TR-3002',patientId:'PT-1002',patient:'Phoenix Baker',doctor:'Dr. James Wilson',date:plusDays(-4),diagnosis:'Malocclusion',treatment:'Orthodontic assessment',prescription:'None',notes:'Discuss treatment options at next visit.'},
+ {id:'TR-3003',patientId:'PT-1003',patient:'Lana Steiner',doctor:'Dr. Sarah Chen',date:plusDays(-6),diagnosis:'Gingivitis',treatment:'Professional cleaning',prescription:'As directed by dentist',notes:'Oral hygiene instructions provided.'}],
+ invoices:[
+ {id:'INV-4001',patientId:'PT-1001',patient:'Olivia Rhye',date:plusDays(-2),description:'Composite filling',amount:4500,paid:4500,status:'Paid'},
+ {id:'INV-4002',patientId:'PT-1002',patient:'Phoenix Baker',date:plusDays(-1),description:'Orthodontic consultation',amount:2500,paid:1000,status:'Partial'},
+ {id:'INV-4003',patientId:'PT-1003',patient:'Lana Steiner',date:plusDays(-3),description:'Professional cleaning',amount:3000,paid:0,status:'Unpaid'},
+ {id:'INV-4004',patientId:'PT-1004',patient:'Demi Wilkinson',date:plusDays(-7),description:'Oral examination',amount:1800,paid:1800,status:'Paid'}],
+ users:[{id:'US-01',name:'Alex Morgan',email:'admin@smilenshine.demo',role:'Administrator',status:'Active'},{id:'US-02',name:'Mia Patel',email:'reception@smilenshine.demo',role:'Receptionist',status:'Active'},{id:'US-03',name:'Dr. Sarah Chen',email:'sarah@smilenshine.demo',role:'Dentist',status:'Active'},{id:'US-04',name:'Noah Kim',email:'accounts@smilenshine.demo',role:'Accountant',status:'Active'}]
+};
+$('#modalForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if($('#modalSave').style.display==='none')return;
+  const data=Object.fromEntries(new FormData(e.target).entries());
+  if (modalKind === 'patient') {
+  e.preventDefault();
+  const regd = String(data.regdNo || '').trim();
+  if (!/^\d{5}$/.test(regd)) {
+    toast('Regd No. must contain exactly 5 digits.');
+    return;
+  }
+  const duplicate = (db.patients || []).some(
+    p => String(p.regdNo || '').trim() === regd && String(p.id) !== String(modalEditId || '')
+  );
+  if (duplicate) {
+    toast('This Regd No. is already in use.');
+    return;
+  }
+  await savePatientToBackend(data, modalEditId);
+  return;
+}
+  if (modalKind === 'doctor') {
+    await saveDentistToBackend(data, modalEditId);
+    return;
+  }
+  if (modalKind === 'appointment') {
+    await saveAppointmentToBackend(data, modalEditId);
+    return;
+  }
+  if (modalKind === 'treatment') {
+  e.preventDefault();
+  await saveTreatmentToBackend(data, modalEditId);
+  return;
+}
+  if (modalKind === 'prescription') {
+    await savePrescriptionToBackend(data);
+    return;
+  }
+  if (modalKind === 'catalog') {
+    await saveCatalogItemToBackend(data);
+    return;
+  }
+ if (modalKind === 'invoice' || modalKind === 'billing') {
+  await saveInvoiceToBackend(data, modalEditId);
+  return;
+}
+  saveRecord(modalKind,data,modalEditId);
+});
+
+async function savePatientToBackend(data, editId = null) {
+  const isEdit = Boolean(editId);
+  const url = isEdit
+    ? `${API_BASE_URL}/api/patients/${encodeURIComponent(editId)}`
+    : `${API_BASE_URL}/api/patients`;
+  const method = isEdit ? 'PUT' : 'POST';
+
+  const payload = {
+    ...data,
+    name: data.name || data.patientName || data.patient_name || '',
+    phone: data.phone || data.phone_number || data.mobile || '',
+    gender: data.gender || '',
+    age: data.age ?? '',
+    dob: data.dob || data.date_of_birth || '',
+    address: data.address || '',
+    email: data.email || '',
+    bloodGroup: data.bloodGroup || data.blood_group || ''
+  };
+
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await res.json();
+    if (!res.ok || !result.success) {
+      throw new Error(result.message || 'Failed to save patient.');
+    }
+    $('#modalBackdrop').classList.remove('open');
+    await loadPatientsFromBackend();
+    if (typeof loadAppointmentsFromBackend === 'function') {
+      await loadAppointmentsFromBackend();
+    }
+    if (typeof loadDashboardStatsFromBackend === 'function') {
+      await loadDashboardStatsFromBackend();
+    }
+    toast(isEdit ? 'Patient updated in database.' : 'Patient saved in database.');
+  } catch (err) {
+    console.error('Save patient error:', err);
+    toast(err.message || 'Error saving patient.');
+  }
+}
+async function loadDentistsFromBackend() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/dentists`);
+    const payload = await response.json();
+    if (!response.ok || !payload.success) {
+      throw new Error(payload.message || 'Failed to load dentists.');
+    }
+    db.doctors = payload.data || [];
+    render();
+  } catch (err) {
+    console.error('Error loading dentists:', err);
+    toast('Could not load dentist records from backend API.');
+  }
+}
+
+async function saveDentistToBackend(data, editId = null) {
+  const isEdit = Boolean(editId);
+  const url = isEdit
+    ? `${API_BASE_URL}/api/dentists/${encodeURIComponent(editId)}`
+    : `${API_BASE_URL}/api/dentists`;
+  const method = isEdit ? 'PUT' : 'POST';
+
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    if (!res.ok || !result.success) {
+      throw new Error(result.message || 'Failed to save dentist.');
+    }
+    $('#modalBackdrop').classList.remove('open');
+    await loadDentistsFromBackend();
+    toast(isEdit ? 'Dentist updated in database.' : 'Dentist added to database.');
+  } catch (err) {
+    console.error('Save dentist error:', err);
+    toast(err.message || 'Error saving dentist.');
+  }
+}
+async function loadAppointmentsFromBackend() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/appointments`);
+    const payload = await response.json();
+    if (!response.ok || !payload.success) {
+      throw new Error(payload.message || 'Failed to load appointments.');
+    }
+    db.appointments = payload.data || [];
+    render();
+  } catch (err) {
+    console.error('Error loading appointments:', err);
+    toast('Could not load appointments from backend API.');
+  }
+}
+
+async function saveAppointmentToBackend(data, editId = null) {
+  const isEdit = Boolean(editId);
+  const url = isEdit
+    ? `${API_BASE_URL}/api/appointments/${encodeURIComponent(editId)}`
+    : `${API_BASE_URL}/api/appointments`;
+  const method = isEdit ? 'PUT' : 'POST';
+
+  let rawPatient = String(
+    data.patientId || data.patient_id || data.patient || data.patientCode || data.patient_code || ''
+  ).trim();
+  let rawDoctor = String(
+    data.doctorId || data.dentistId || data.dentist_id || data.doctor || data.dentist || data.dentistCode || data.dentist_code || ''
+  ).trim();
+
+
+  const matchedPatient = (db.patients || []).find(p =>
+    String(p.id) === rawPatient ||
+    String(p.dbId) === rawPatient ||
+    String(p.regdNo) === rawPatient ||
+    String(p.name || '').toLowerCase() === rawPatient.toLowerCase() ||
+    rawPatient.startsWith(String(p.id) + ' ')
+  );
+  if (matchedPatient) {
+    rawPatient = String(matchedPatient.id);
+  }
+
+  const matchedDoctor = (db.doctors || []).find(d =>
+    String(d.id) === rawDoctor ||
+    String(d.dbId) === rawDoctor ||
+    String(d.name || '').toLowerCase() === rawDoctor.toLowerCase() ||
+    rawDoctor.startsWith(String(d.id) + ' ')
+  );
+  if (matchedDoctor) {
+    rawDoctor = String(matchedDoctor.id);
+  }
+
+  const normalizedPayload = {
+    ...data,
+    patientId: rawPatient,
+    doctorId: rawDoctor,
+    date: data.date || data.appointmentDate || data.appointment_date || '',
+    time: data.time || data.appointmentTime || data.appointment_time || '',
+    duration: data.duration || data.durationMinutes || data.duration_minutes || 30,
+    type: data.type || data.visitType || data.visit_type || 'Dental Checkup',
+    status: data.status || data.appointmentStatus || data.appointment_status || 'Pending',
+    notes: data.notes || ''
+  };
+
+  console.log('Submitting appointment payload:', normalizedPayload);
+
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(normalizedPayload)
+    });
+    const result = await res.json();
+    if (!res.ok || !result.success) {
+      throw new Error(result.message || 'Failed to save appointment.');
+    }
+    $('#modalBackdrop').classList.remove('open');
+    await loadAppointmentsFromBackend();
+    toast(isEdit ? 'Appointment updated in database.' : 'Appointment booked in database.');
+  } catch (err) {
+    console.error('Save appointment error:', err);
+    toast(err.message || 'Error saving appointment.');
+  }
+}
+async function loadTreatmentCatalogFromBackend() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/treatment-catalog`);
+    const payload = await res.json();
+    if (!res.ok || !payload.success) throw new Error(payload.message);
+    db.catalog = payload.data || [];
+    render();
+  } catch (err) {
+    console.error('Error loading treatment catalog:', err);
+  }
+}
+
+async function loadTreatmentsFromBackend() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/treatments`);
+    const payload = await res.json();
+    if (!res.ok || !payload.success) throw new Error(payload.message);
+    db.treatments = payload.data || [];
+    render();
+  } catch (err) {
+    console.error('Error loading treatments:', err);
+  }
+}
+
+async function loadPrescriptionsFromBackend() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/prescriptions`);
+    const payload = await res.json();
+    if (!res.ok || !payload.success) throw new Error(payload.message);
+    db.prescriptions = payload.data || [];
+    render();
+  } catch (err) {
+    console.error('Error loading prescriptions:', err);
+  }
+}
+
+async function saveTreatmentToBackend(data, editId = null) {
+  const isEdit = Boolean(editId);
+  const url = isEdit
+    ? `${API_BASE_URL}/api/treatments/${encodeURIComponent(editId)}`
+    : `${API_BASE_URL}/api/treatments`;
+  const method = isEdit ? 'PUT' : 'POST';
+
+  let rawPatient = String(
+    data.patientId || data.patient_id || data.patient || data.patientName || data.patient_name || ''
+  ).trim();
+  let rawDentist = String(
+    data.doctorId || data.dentistId || data.dentist_id || data.doctor || data.dentist ||
+    data.doctorName || data.dentistName || data.dentist_name || ''
+  ).trim();
+
+  const matchedPatient = (db.patients || []).find(p =>
+    String(p.id) === rawPatient ||
+    String(p.dbId) === rawPatient ||
+    String(p.name || '').toLowerCase() === rawPatient.toLowerCase() ||
+    rawPatient.toLowerCase().includes(String(p.id || '').toLowerCase())
+  );
+  if (matchedPatient) {
+    rawPatient = matchedPatient.id || matchedPatient.name;
+  }
+
+  const matchedDentist = (db.dentists || []).find(d =>
+    String(d.id) === rawDentist ||
+    String(d.dbId) === rawDentist ||
+    String(d.name || '').toLowerCase() === rawDentist.toLowerCase() ||
+    rawDentist.toLowerCase().includes(String(d.id || '').toLowerCase())
+  );
+  if (matchedDentist) {
+    rawDentist = matchedDentist.id || matchedDentist.name;
+  }
+
+  let resolvedTreatmentName = String(
+    data.name ||
+    data.treatmentName ||
+    data.treatment_name ||
+    data.treatment ||
+    data.procedure ||
+    data.service ||
+    data.serviceName ||
+    data.title ||
+    ''
+  ).trim();
+
+  const catalogRef = String(
+    data.catalogId || data.catalog_id || data.catalogItem || data.catalog || ''
+  ).trim();
+  if (!resolvedTreatmentName && catalogRef) {
+    const matchedCatalog = (db.catalog || []).find(c =>
+      String(c.id) === catalogRef ||
+      String(c.dbId) === catalogRef ||
+      String(c.name || '').toLowerCase() === catalogRef.toLowerCase()
+    );
+    if (matchedCatalog && matchedCatalog.name) {
+      resolvedTreatmentName = matchedCatalog.name;
+    } else {
+      resolvedTreatmentName = catalogRef;
+    }
+  }
+
+  if (!resolvedTreatmentName) {
+    toast('Please enter or select a treatment name.');
+    return;
+  }
+
+  const payload = {
+    ...data,
+    patientId: rawPatient,
+    patientName: matchedPatient ? matchedPatient.name : (data.patientName || rawPatient),
+    doctorId: rawDentist,
+    dentistId: rawDentist,
+    dentistName: matchedDentist ? matchedDentist.name : (data.dentistName || data.doctorName || rawDentist),
+    name: resolvedTreatmentName,
+    treatment_name: resolvedTreatmentName,
+    tooth: data.tooth || data.toothNo || data.tooth_no || '',
+    fee: data.fee ?? data.cost ?? data.amount ?? 0,
+    status: data.status || data.treatmentStatus || 'Planned',
+    date: data.date || data.treatmentDate || '',
+    notes: data.notes || data.remarks || ''
+  };
+
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await res.json();
+    if (!res.ok || !result.success) {
+      throw new Error(result.message || 'Failed to save treatment.');
+    }
+    $('#modalBackdrop').classList.remove('open');
+    await loadTreatmentsFromBackend();
+    if (typeof loadDashboardStatsFromBackend === 'function') {
+      await loadDashboardStatsFromBackend();
+    }
+    toast(isEdit ? 'Treatment updated in database.' : 'Treatment saved in database.');
+  } catch (err) {
+    console.error('Save treatment error:', err);
+    toast(err.message || 'Error saving treatment.');
+  }
+}
+async function savePrescriptionToBackend(data) {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/prescriptions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    if (!res.ok || !result.success) throw new Error(result.message || 'Failed to save prescription.');
+    $('#modalBackdrop').classList.remove('open');
+    await loadPrescriptionsFromBackend();
+    toast('Prescription saved in database.');
+  } catch (err) {
+    console.error('Save prescription error:', err);
+    toast(err.message || 'Error saving prescription.');
+  }
+}
+
+async function saveCatalogItemToBackend(data) {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/treatment-catalog`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    if (!res.ok || !result.success) throw new Error(result.message || 'Failed to save catalog item.');
+    $('#modalBackdrop').classList.remove('open');
+    await loadTreatmentCatalogFromBackend();
+    toast('Catalog item added to database.');
+  } catch (err) {
+    console.error('Save catalog error:', err);
+    toast(err.message || 'Error saving catalog item.');
+  }
+}
+async function loadInvoicesFromBackend() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/invoices`);
+    const payload = await res.json();
+    if (!res.ok || !payload.success) throw new Error(payload.message);
+    db.invoices = payload.data || [];
+    render();
+  } catch (err) {
+    console.error('Error loading invoices:', err);
+  }
+}
+
+async function saveInvoiceToBackend(data, editId = null) {
+  const isEdit = Boolean(editId);
+  const url = isEdit
+    ? `${API_BASE_URL}/api/invoices/${encodeURIComponent(editId)}`
+    : `${API_BASE_URL}/api/invoices`;
+  const method = isEdit ? 'PUT' : 'POST';
+
+  let rawPatient = String(
+    data.patientId || data.patient_id || data.patient || data.patientCode || data.patient_code || ''
+  ).trim();
+
+  const matchedPatient = (db.patients || []).find(p =>
+    String(p.id) === rawPatient ||
+    String(p.dbId) === rawPatient ||
+    String(p.regdNo) === rawPatient ||
+    String(p.name || '').toLowerCase() === rawPatient.toLowerCase() ||
+    rawPatient.toLowerCase().includes(String(p.id || '').toLowerCase())
+  );
+  if (matchedPatient) {
+    rawPatient = String(matchedPatient.id);
+  }
+
+  const normalizedPayload = {
+    ...data,
+    patientId: rawPatient,
+    description: data.description || data.service || data.treatment || data.notes || 'Dental Service',
+    totalAmount: data.totalAmount ?? data.amount ?? data.total ?? data.fee ?? 0,
+    paidAmount: data.paidAmount ?? data.paid ?? 0,
+    paymentMethod: data.paymentMethod || data.payment_method || data.method || 'Cash',
+    date: data.date || data.invoice_date || ''
+  };
+
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(normalizedPayload)
+    });
+    const result = await res.json();
+    if (!res.ok || !result.success) throw new Error(result.message || 'Failed to save invoice.');
+    $('#modalBackdrop').classList.remove('open');
+    await loadInvoicesFromBackend();
+    if (typeof loadDashboardStatsFromBackend === 'function') {
+      await loadDashboardStatsFromBackend();
+    }
+    toast(isEdit ? 'Invoice updated in database.' : 'Invoice saved in database.');
+  } catch (err) {
+    console.error('Save invoice error:', err);
+    toast(err.message || 'Error saving invoice.');
+  }
+}
+
+
+async function payInvoiceToBackend(invoiceCode, amount, paymentMethod = 'Cash') {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/invoices/${encodeURIComponent(invoiceCode)}/pay`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ amount, paymentMethod })
+    });
+    const result = await res.json();
+    if (!res.ok || !result.success) throw new Error(result.message || 'Failed to record payment.');
+    await loadInvoicesFromBackend();
+    if (typeof renderReports === 'function') {
+      await renderReports();
+    }
+    toast('Payment updated in database.');
+  } catch (err) {
+    console.error('Payment error:', err);
+    toast(err.message || 'Error recording payment.');
+  }
+}
+
+function renderInvoiceTrailingCells(inv) {
+  const description = inv.description || inv.service_name || inv.notes || '—';
+  const amount = Number(inv.totalAmount ?? inv.total_amount ?? inv.amount ?? inv.total ?? 0);
+  const paid = Number(
+    inv.paidAmount ??
+    inv.paid_amount ??
+    inv.paid ??
+    inv.amount_paid ??
+    inv.received_amount ??
+    0
+  );
+  const balance = Number(
+    inv.dueAmount ??
+    inv.due_amount ??
+    inv.balance ??
+    Math.max(0, amount - paid)
+  );
+  const status =
+    String(inv.status || inv.payment_status || '').trim() ||
+    (amount > 0 && balance <= 0 ? 'Paid' : (paid > 0 ? 'Partial' : 'Unpaid'));
+  const invCode = inv.id || inv.invoice_code || inv.code || '';
+
+  return `
+    <td>${safe(description)}</td>
+    <td>৳${amount.toLocaleString()}</td>
+    <td>৳${paid.toLocaleString()}</td>
+    <td>৳${balance.toLocaleString()}</td>
+    <td>${safe(status)}</td>
+    <td>
+      <button type="button" onclick="viewInvoice('${safe(invCode)}')">View</button>
+    </td>
+  `;
+}
+
+async function loadDashboardStatsFromBackend() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/dashboard-stats`);
+    const payload = await res.json();
+    if (!res.ok || !payload.success) throw new Error(payload.message);
+    db.stats = payload.data || {};
+    render();
+  } catch (err) {
+    console.error('Error loading dashboard stats:', err);
+  }
+}
+
+async function deleteRecordFromBackend(kind, recordId) {
+  const kindToResource = {
+    patient: 'patients',
+    doctor: 'dentists',
+    dentist: 'dentists',
+    appointment: 'appointments',
+    treatment: 'treatments',
+    prescription: 'prescriptions',
+    invoice: 'invoices',
+    billing: 'invoices'
+  };
+
+  const resource = kindToResource[kind];
+  if (!resource || !recordId) return;
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/${resource}/${encodeURIComponent(recordId)}`, {
+      method: 'DELETE',
+      headers: { 'Accept': 'application/json' }
+    });
+    const result = await res.json();
+    if (!res.ok || !result.success) {
+      throw new Error(result.message || 'Failed to delete record.');
+    }
+
+    if (resource === 'patients') await loadPatientsFromBackend();
+    else if (resource === 'dentists') await loadDentistsFromBackend();
+    else if (resource === 'appointments') await loadAppointmentsFromBackend();
+    else if (resource === 'treatments') await loadTreatmentsFromBackend();
+    else if (resource === 'prescriptions') await loadPrescriptionsFromBackend();
+    else if (resource === 'invoices') await loadInvoicesFromBackend();
+
+    await loadDashboardStatsFromBackend();
+    toast('Record deleted from database.');
+  } catch (err) {
+    console.error('Delete record error:', err);
+    toast(err.message || 'Error deleting record.');
+  }
+}
+async function renderReports() {
+  try {
+    const res = await fetch('/api/reports/summary', { cache: 'no-store' });
+    const json = await res.json();
+    if (!json.success) return;
+
+    if (typeof db === 'object' && db !== null) {
+      db._reportSummary = json;
+    }
+
+    const { kpis, appointmentStatus, financialSummary, patientOverview } = json;
+
+    const setText = (selector, value) => {
+      const el = document.querySelector(selector);
+      if (el) el.textContent = value;
+    };
+
+    const fmtTk = (num) => '৳' + Number(num || 0).toLocaleString();
+
+    // Top KPIs
+    setText('#repPatientsCount', kpis.registeredPatients);
+    setText('#repAppointmentsCount', kpis.appointments);
+    setText('#repRevenueRecorded', fmtTk(kpis.revenueRecorded));
+    setText('#repOutstanding', fmtTk(kpis.outstanding));
+
+    // Appointment status
+    setText('#repApptConfirmed', appointmentStatus.Confirmed);
+    setText('#repApptPending', appointmentStatus.Pending);
+    setText('#repApptCompleted', appointmentStatus.Completed);
+    setText('#repApptCancelled', appointmentStatus.Cancelled);
+
+    // Financial summary
+    setText('#repTotalInvoiced', fmtTk(financialSummary.totalInvoiced));
+    setText('#repPaymentsReceived', fmtTk(financialSummary.paymentsReceived));
+    setText('#repOutstandingBalance', fmtTk(financialSummary.outstandingBalance));
+    setText('#repCollectionRate', (financialSummary.collectionRate ?? 0) + '%');
+
+    // Patient overview
+    setText('#repActivePatients', patientOverview.activePatients);
+    setText('#repFemalePatients', patientOverview.femalePatients);
+    setText('#repMalePatients', patientOverview.malePatients);
+  } catch (err) {
+    console.error('Failed to load reports summary:', err);
+  }
+}
+
+function _toCsvSection(sectionTitle, rows) {
+  if (!Array.isArray(rows) || rows.length === 0) {
+    return `=== ${sectionTitle} ===\nNo records found\n\n`;
+  }
+  const headers = Object.keys(rows[0]);
+  const escapeCell = (v) => {
+    const s = v === null || v === undefined ? '' : String(v);
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+  const lines = [
+    `=== ${sectionTitle} ===`,
+    headers.map(escapeCell).join(','),
+    ...rows.map((r) => headers.map((h) => escapeCell(r[h])).join(','))
+  ];
+  return lines.join('\n') + '\n\n';
+}
+
+async function exportAllClinicReportsCsv() {
+  let payload = null;
+  try {
+    const res = await fetch('/api/reports/export-data');
+    const json = await res.json();
+    if (json.success && json.data) {
+      payload = json.data;
+    }
+  } catch (e) {
+    console.warn('Fallback to local db for CSV export:', e);
+  }
+
+  const sections = [
+    _toCsvSection('PATIENTS', payload?.patients || db.patients || []),
+    _toCsvSection('APPOINTMENTS', payload?.appointments || db.appointments || []),
+    _toCsvSection('TREATMENTS', payload?.treatments || db.treatments || []),
+    _toCsvSection('PRESCRIPTIONS', payload?.prescriptions || db.prescriptions || []),
+    _toCsvSection('INVOICES', payload?.invoices || db.invoices || []),
+    _toCsvSection('DENTISTS', payload?.dentists || db.dentists || []),
+  ];
+
+  const blob = new Blob([sections.join('')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const today = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `smile-n-shine-reports-${today}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  if (typeof toast === 'function') {
+    toast('Clinic reports CSV downloaded.');
+  }
+}
+async function loadAdminMessages(forceRender) {
+  if (window.__adminMessagesBlocked || window.__adminMessagesInFlight) return;
+  window.__adminMessagesInFlight = true;
+  window.__adminMessagesBlocked = true;
+  messagesLoading = true;
+
+  if (forceRender && page === 'messages') render();
+
+  const baseUrl =
+    window.location.port === '63342'
+      ? 'http://127.0.0.1:5000'
+      : (typeof API_BASE_URL === 'string' && API_BASE_URL ? API_BASE_URL.replace(/\/+$/, '') : '');
+
+  try {
+    const res = await fetch(`${baseUrl}/api/admin/messages`, {
+      headers: { Accept: 'application/json' }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      adminMessages = Array.isArray(data.messages)
+        ? data.messages
+        : (Array.isArray(data) ? data : []);
+    } else {
+      adminMessages = [];
+    }
+  } catch (err) {
+    adminMessages = [];
+  } finally {
+    messagesLoading = false;
+    window.__adminMessagesInFlight = false;
+    if (forceRender && page === 'messages') render();
+  }
+}
+
+let db;
+try{db=JSON.parse(localStorage.getItem('brightcare-db'))||structuredClone(defaults)}catch(e){db=JSON.parse(JSON.stringify(defaults))}
+let page='dashboard',patientTab='All patients',apptView='list',calendarOffset=0,activePatient=null,modalKind='',modalEditId=null;
+function persist(){localStorage.setItem('brightcare-db',JSON.stringify(db))}
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+function statusClass(s){return 's-'+String(s||'').toLowerCase().replace(/\s+/g,'')}
+function badge(s){return `<span class="status ${statusClass(s)}">${safe(s)}</span>`}
+function avatar(name){return `<div class="avatar">${safe(initials(name))}</div>`}
+function patientById(id){return db.patients.find(p=>p.id===id)}
+function pageHeader(title,sub,action=''){return `<div class="page-head"><div><h1>${title}</h1><p>${sub}</p></div>${action}</div>`}
+function stat(label,num,note,icon,bg,color){return `<div class="stat-card"><div class="stat-top"><span>${label}</span><span class="stat-icon" style="background:${bg};color:${color}">${icon}</span></div><div class="stat-num">${num}</div><div class="stat-note">${note}</div></div>`}
+function panelHead(title,sub='',link=''){return `<div class="panel-head"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div>${link}</div>`}
+function personCell(name,sub){return `<div class="person">${avatar(name)}<div><strong>${safe(name)}</strong><small>${safe(sub||'')}</small></div></div>`}
+function actionBtn(label,kind,id){return `<button class="btn btn-outline btn-sm" data-action="${kind}" data-id="${safe(id)}">${label}</button>`}
+function renderDashboard(){let todayAppts=db.appointments.filter(a=>a.date===iso(today)&&a.status!=='Cancelled');let revenue=db.invoices.reduce((s,i)=>s+i.paid,0);let outstanding=db.invoices.reduce((s,i)=>s+Math.max(0,i.amount-i.paid),0);let upcoming=db.appointments.filter(a=>a.date>=iso(today)&&a.status!=='Cancelled').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,4);let recent=db.patients.slice(-5).reverse();
+return `${pageHeader('Good morning, Alex 👋','Here’s what’s happening at your clinic today.',`<button class="btn btn-outline" data-action="export">↧ Export data</button> <button class="btn btn-primary" data-action="new-appointment">＋ New appointment</button>`)}
+<div class="stats">${stat('Total patients',db.patients.length,'All registered patients','♙','#e7f1ff','#3478c8')}${stat("Today's appointments",todayAppts.length,'Scheduled for today','▦','#e4f7f3','#0d9488')}${stat('Collected payments',money(revenue),'Across all invoices','৳','#eaf8ed','#16845b')}${stat('Outstanding balance',money(outstanding),'Unpaid invoice balance','◷','#fff4df','#d97706')}</div>
+<div class="grid-main"><section class="panel">${panelHead('Appointment schedule',"Today's patient visits",`<button class="text-link" data-page-link="appointments">View calendar →</button>`)}<div class="appointment-list">${upcoming.length?upcoming.map(a=>`<div class="appointment"><div class="timebox"><strong>${safe(a.time)}</strong><small>${a.date===iso(today)?'TODAY':fmtDate(a.date).toUpperCase()}</small></div><div class="appt-info"><strong>${safe(a.patient)}</strong><small>${safe(a.type)} · ${safe(a.doctor)}</small></div>${badge(a.status)}</div>`).join(''):`<div class="empty">No upcoming appointments.</div>`}</div></section>
+<section class="panel">${panelHead('Revenue overview','Collected payments · demo data')}<div style="display:flex;align-items:baseline;gap:10px"><div class="stat-num" style="font-size:25px;margin:4px 0">${money(revenue)}</div><span class="status s-paid">Recorded</span></div><div class="bar-chart">${[35,52,43,68,48,78,62].map((h,i)=>`<div class="bar-col"><div class="bar ${i===6?'current':''}" style="height:${h}%"></div><small>${['M','T','W','T','F','S','S'][i]}</small></div>`).join('')}</div><div class="chart-legend"><span><i class="legend-dot"></i>Payments collected</span><span>Illustrative weekly chart</span></div></section></div>
+<section class="panel section-gap">${panelHead('Recently registered patients','Latest patient records',`<button class="text-link" data-page-link="patients">All patients →</button>`)}<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Regd No.</th><th>Phone</th><th>Registered</th><th>Status</th><th></th></tr></thead><tbody>${recent.map(p=>`<tr><td>${personCell(p.name,p.email)}</td><td>${safe(p.regdNo||p.id)}</td><td>${safe(p.phone)}</td><td>${fmtDate(p.date)}</td><td>${badge(p.status)}</td><td>${actionBtn('View','view-patient',p.id)}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
+function renderPatients(){return `${pageHeader('Patients','Manage patient profiles, contact details, and medical history.',`<button class="btn btn-primary" data-action="new-patient">＋ Register patient</button>`)}
+<div class="panel"><div class="toolbar"><div class="field-search"><input id="patientSearch" placeholder="Search by name, ID, phone, email…" value="${safe($('#globalSearch').value)}"></div><select class="select" id="patientStatus"><option>All patients</option><option>Active</option><option>Inactive</option></select><button class="btn btn-outline" data-action="export-patients">↧ Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Regd No.</th><th>Phone</th><th>Age</th><th>Last registered</th><th>Status</th><th>Actions</th></tr></thead><tbody id="patientsRows">${patientRows(db.patients)}</tbody></table></div></div>`}
+function patientRows(list){return list.length?list.map(p=>`<tr><td>${personCell(p.name,p.email)}</td><td>${safe(p.regdNo||p.id)}</td><td>${safe(p.phone)}</td><td>${safe(p.age||'—')}</td><td>${fmtDate(p.date)}</td><td>${badge(p.status)}</td><td><div style="display:flex;gap:6px">${actionBtn('View','view-patient',p.id)}${actionBtn('Ledger','view-ledger',p.id)}${actionBtn('Edit','edit-patient',p.id)}</div></td></tr>`).join(''):`<tr><td colspan="7"><div class="empty">No patients match your search.</div></td></tr>`}
+function renderAppointments(){let base=new Date(today.getFullYear(),today.getMonth()+calendarOffset,1);let title=base.toLocaleDateString('en-US',{month:'long',year:'numeric'});let first=new Date(base.getFullYear(),base.getMonth(),1).getDay();let days=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();let cells=[];for(let i=0;i<first;i++)cells.push('<div class="cal-cell" style="background:#fbfcfd"></div>');for(let day=1;day<=days;day++){let d=iso(new Date(base.getFullYear(),base.getMonth(),day));let as=db.appointments.filter(a=>a.date===d&&a.status!=='Cancelled');cells.push(`<div class="cal-cell"><div class="cal-day ${d===iso(today)?'today':''}">${day}</div>${as.slice(0,3).map((a,i)=>`<button class="cal-event ${i===1?'blue':i===2?'gold':''}" data-action="view-appointment" data-id="${safe(a.id)}">${safe(a.time)} ${safe(a.patient)}</button>`).join('')}${as.length>3?`<small>+${as.length-3} more</small>`:''}</div>`)}
+return `${pageHeader('Appointments','Schedule and track patient visits across your dental team.',`<button class="btn btn-primary" data-action="new-appointment">＋ Book appointment</button>`)}<div class="panel"><div class="panel-head"><div><h2>Appointment calendar</h2><p>Choose a visit to view its details.</p></div><div class="calendar-tools"><button class="btn btn-outline btn-sm" data-action="cal-prev">‹</button><span class="calendar-title">${title}</span><button class="btn btn-outline btn-sm" data-action="cal-next">›</button><button class="btn btn-soft btn-sm" data-action="cal-today">Today</button></div></div><div class="calendar">${['SUN','MON','TUE','WED','THU','FRI','SAT'].map(d=>`<div class="cal-head">${d}</div>`).join('')}${cells.join('')}</div><div class="section-gap">${panelHead('Upcoming appointments','Sorted by date and time')}</div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Date & time</th><th>Dentist</th><th>Visit type</th><th>Status</th><th>Actions</th></tr></thead><tbody>${db.appointments.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(a=>`<tr><td>${personCell(a.patient,a.id)}</td><td>${fmtDate(a.date)} · ${safe(a.time)}</td><td>${safe(a.doctor)}</td><td>${safe(a.type)}</td><td>${badge(a.status)}</td><td><div style="display:flex;gap:5px">${actionBtn('View','view-appointment',a.id)}${a.status!=='Cancelled'?actionBtn('Cancel','cancel-appointment',a.id):''}</div></td></tr>`).join('')}</tbody></table></div></div>`}
+function renderTreatments(){return `${pageHeader('Treatments & prescriptions','Record diagnoses, procedures, clinical notes, and prescriptions.',`<button class="btn btn-primary" data-action="new-treatment">＋ Add treatment</button>`)}<div class="notice"><strong>Clinical safety:</strong> This prototype stores demo notes only. A licensed dentist must verify diagnoses, treatment plans, and all prescriptions. No medication dosing recommendations are generated.</div><div class="panel"><div class="toolbar"><div class="field-search"><input id="treatmentSearch" placeholder="Search patient, diagnosis, treatment…"></div><button class="btn btn-outline" data-action="export-treatments">↧ Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Date</th><th>Diagnosis</th><th>Treatment</th><th>Dentist</th><th>Actions</th></tr></thead><tbody id="treatmentRows">${treatmentRows(db.treatments)}</tbody></table></div></div>
+<div class="panel section-gap">${panelHead('Treatment chart','Standard treatments offered at SMILE n’ SHINE. Tap one to start a new treatment record.')}<div class="toolbar"><div class="field-search"><input id="chartSearch" placeholder="Search treatment chart…"></div></div><div id="chartBody">${chartHTML()}</div></div>`}
+function treatmentRows(list){return list.length?list.map(t=>`<tr><td>${personCell(t.patient,t.id)}</td><td>${fmtDate(t.date)}</td><td>${safe(t.diagnosis)}</td><td>${safe(t.treatment)}</td><td>${safe(t.doctor)}</td><td>${actionBtn('View notes','view-treatment',t.id)}</td></tr>`).join(''):`<tr><td colspan="6"><div class="empty">No treatment records found.</div></td></tr>`}
+function invoiceStatus(i){if(i.paid>=i.amount)return'Paid';if(i.paid>0)return'Partial';return'Unpaid'}
+function renderBilling(){let total=db.invoices.reduce((s,i)=>s+i.amount,0),paid=db.invoices.reduce((s,i)=>s+i.paid,0),due=total-paid;return `${pageHeader('Billing & payments','Create invoices, record payments, and monitor outstanding balances.',`<button class="btn btn-primary" data-action="new-invoice">＋ Create invoice</button>`)}<div class="stats">${stat('Total invoiced',money(total),'All recorded invoices','▤','#e7f1ff','#3478c8')}${stat('Collected',money(paid),'Payments recorded','✓','#e4f7f3','#0d9488')}${stat('Outstanding',money(due),'Remaining balance','◷','#fff4df','#d97706')}${stat('Invoices',db.invoices.length,'All invoice records','▧','#f0eaff','#7957b8')}</div><div class="panel"><div class="toolbar"><div class="field-search"><input id="invoiceSearch" placeholder="Search invoice or patient…"></div><select class="select" id="invoiceFilter"><option value="All">All statuses</option><option>Paid</option><option>Partial</option><option>Unpaid</option></select><button class="btn btn-outline" data-action="export-invoices">↧ Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Patient</th><th>Date</th><th>Description</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="invoiceRows">${invoiceRows(db.invoices)}</tbody></table></div></div>`}
+function invoiceRows(list){return list.length?list.map(i=>`<tr><td><strong>${safe(i.id)}</strong></td><td>${safe(i.patient)}</td><td>${fmtDate(i.date)}</td><td>${safe(i.description)}</td><td class="money">${money(i.amount)}</td><td>${money(i.paid)}</td><td class="money">${money(Math.max(0,i.amount-i.paid))}</td><td>${badge(invoiceStatus(i))}</td><td><div style="display:flex;gap:5px">${actionBtn('View','view-invoice',i.id)}${i.paid<i.amount?actionBtn('Pay','pay-invoice',i.id):''}</div></td></tr>`).join(''):`<tr><td colspan="9"><div class="empty">No invoices found.</div></td></tr>`}
+function renderReports(){let total=db.invoices.reduce((s,i)=>s+i.amount,0),paid=db.invoices.reduce((s,i)=>s+i.paid,0),due=total-paid;let apptDone=db.appointments.filter(a=>a.status==='Completed').length;return `${pageHeader('Reports & analytics','Review clinic activity and financial summaries.',`<button class="btn btn-outline" data-action="export">↧ Export all data</button>`)}<div class="stats">${stat('Registered patients',db.patients.length,'Current patient count','♙','#e7f1ff','#3478c8')}${stat('Appointments',db.appointments.length,'All appointment records','▦','#e4f7f3','#0d9488')}${stat('Revenue recorded',money(paid),'Payments received','৳','#eaf8ed','#16845b')}${stat('Outstanding',money(due),'Invoice balances due','◷','#fff4df','#d97706')}</div><div class="page-grid"><div class="panel">${panelHead('Appointment status','Current records')}<div class="info-row"><span>Confirmed</span><strong>${db.appointments.filter(a=>a.status==='Confirmed').length}</strong></div><div class="info-row"><span>Pending</span><strong>${db.appointments.filter(a=>a.status==='Pending').length}</strong></div><div class="info-row"><span>Completed</span><strong>${apptDone}</strong></div><div class="info-row"><span>Cancelled</span><strong>${db.appointments.filter(a=>a.status==='Cancelled').length}</strong></div></div><div class="panel">${panelHead('Financial summary','All invoice records')}<div class="info-row"><span>Total invoiced</span><strong>${money(total)}</strong></div><div class="info-row"><span>Payments received</span><strong style="color:var(--green)">${money(paid)}</strong></div><div class="info-row"><span>Outstanding balance</span><strong style="color:var(--amber)">${money(due)}</strong></div><div class="info-row"><span>Collection rate</span><strong>${total?Math.round(paid/total*100):0}%</strong></div></div><div class="panel">${panelHead('Patient overview','Current patient records')}<div class="info-row"><span>Active patients</span><strong>${db.patients.filter(p=>p.status==='Active').length}</strong></div><div class="info-row"><span>Female patients</span><strong>${db.patients.filter(p=>p.gender==='Female').length}</strong></div><div class="info-row"><span>Male patients</span><strong>${db.patients.filter(p=>p.gender==='Male').length}</strong></div></div><div class="panel">${panelHead('Data export','Download records for further analysis')}<p class="muted" style="font-size:12px;line-height:1.6">Export CSV files for patient, appointment, treatment, invoice, and dentist records. These exports contain the current browser’s locally saved prototype data.</p><button class="btn btn-primary" data-action="export">Export all records</button></div></div>`}
+function renderDoctors(){return `${pageHeader('Dentists & schedules','Maintain dentist profiles and availability.',`<button class="btn btn-primary" data-action="new-doctor">＋ Add dentist</button>`)}<div class="page-grid">${db.doctors.map(d=>`<div class="panel"><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">${avatar(d.name)}<div style="flex:1"><h2 style="margin:0 0 5px;font-size:14px">${safe(d.name)}</h2><div class="muted" style="font-size:11px">${safe(d.specialty)}</div></div>${badge(d.status)}</div><div class="info-row"><span>Dentist ID</span><strong>${safe(d.id)}</strong></div><div class="info-row"><span>Phone</span><strong>${safe(d.phone)}</strong></div><div class="info-row"><span>Availability</span><strong style="text-align:right">${safe(d.schedule)}</strong></div><div style="margin-top:14px">${actionBtn('Edit profile','edit-doctor',d.id)}</div></div>`).join('')}</div><div class="notice section-gap">Prototype note: dentist schedules are displayed as profile information. Automated conflict detection and recurring availability rules are not connected to a backend.</div>`}
+function renderUsers(){return `${pageHeader('Users & settings','Review staff accounts, access roles, and local prototype settings.',`<button class="btn btn-primary" data-action="new-user">＋ Add user</button>`)}<div class="notice"><strong>Security limitation:</strong> This frontend does not implement real authentication, server-side authorization, encrypted storage, or production backups. Do not enter real patient data. Role labels below are illustrative.</div><div class="panel">${panelHead('Staff accounts','Example users and role assignments')}<div class="table-wrap"><table><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody>${db.users.map(u=>`<tr><td>${personCell(u.name,u.id)}</td><td>${safe(u.email)}</td><td>${safe(u.role)}</td><td>${badge(u.status)}</td><td>${actionBtn('Edit','edit-user',u.id)}</td></tr>`).join('')}</tbody></table></div></div><div class="panel section-gap">${panelHead('Application settings','Prototype data controls')}<div class="info-row"><span>Data storage</span><strong>Browser localStorage</strong></div><div class="info-row"><span>Application mode</span><strong>Frontend demo</strong></div><div class="info-row"><span>Last browser save</span><strong>On every change</strong></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-outline" data-action="export">Export backup JSON</button><button class="btn btn-danger" data-action="reset-demo">Reset demo data</button></div></div>`}
+let adminMessages = [];
+let messagesLoading = false;
+let messagesFetchDone = false;
+let messagesFetchInFlight = false;
+
+async function loadAdminMessages(forceRender = false) {
+  if (messagesFetchInFlight || messagesFetchDone) return;
+
+  messagesFetchInFlight = true;
+  messagesLoading = true;
+  if (forceRender && page === 'messages') render();
+
+  const baseUrl =
+    window.location.port === '63342'
+      ? 'http://127.0.0.1:5000'
+      : (typeof API_BASE_URL === 'string' && API_BASE_URL ? API_BASE_URL.replace(/\/+$/, '') : '');
+
+  try {
+    const res = await fetch(`${baseUrl}/api/admin/messages`, {
+      headers: { Accept: 'application/json' }
+    });
+    if (!res.ok) {
+      adminMessages = [];
+    } else {
+      const data = await res.json();
+      adminMessages = Array.isArray(data.messages)
+        ? data.messages
+        : (Array.isArray(data) ? data : []);
+    }
+  } catch (err) {
+    adminMessages = [];
+  } finally {
+    messagesLoading = false;
+    messagesFetchInFlight = false;
+    messagesFetchDone = true;
+    if (forceRender && page === 'messages') render();
+  }
+}
+
+function renderMessages() {
+  if (!messagesLoading && !messagesFetchDone && !messagesFetchInFlight) {
+    loadAdminMessages(true);
+  }
+
+  const rows = messagesLoading
+    ? `<tr><td colspan="6"><div class="empty">Loading messages…</div></td></tr>`
+    : adminMessages.length
+      ? adminMessages.map(m => `
+          <tr>
+            <td><strong>${safe(m.sender_name || m.name || 'Visitor')}</strong></td>
+            <td>${safe(m.email || '—')}<br><small class="muted">${safe(m.phone || '')}</small></td>
+            <td>${safe(m.subject || 'Website Inquiry')}</td>
+            <td style="white-space:normal;max-width:340px">${safe(m.message || '')}</td>
+            <td>${m.is_read ? '<span class="status s-paid">Read</span>' : '<span class="status s-pending">Unread</span>'}</td>
+            <td>${safe(m.created_at || '')}</td>
+          </tr>
+        `).join('')
+      : `<tr><td colspan="6"><div class="empty">No contact messages found in database.</div></td></tr>`;
+
+  const refreshBtn = `<button type="button" class="btn btn-outline" onclick="messagesFetchDone = false; loadAdminMessages(true);">↻ Refresh</button>`;
+
+  return `${pageHeader('Contact messages', 'Messages submitted from the public clinic website.', refreshBtn)}
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Sender</th><th>Contact</th><th>Subject</th><th>Message</th><th>Status</th><th>Date</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+function render(){const titles={dashboard:'Clinic overview',patients:'Patient management',appointments:'Appointment calendar',treatments:'Clinical records',billing:'Billing overview',reports:'Clinic reports',messages:'Contact messages',doctors:'Dentist management',users:'Users & settings'};$('#crumb').textContent=titles[page]||page;$('#topTitle').textContent=titles[page]||page;$$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const fn={dashboard:renderDashboard,patients:renderPatients,appointments:renderAppointments,treatments:renderTreatments,billing:renderBilling,reports:renderReports,messages:renderMessages,doctors:renderDoctors,users:renderUsers};$('#content').innerHTML=fn[page]();$('#sidebar').classList.remove('mobile-open')}
+function navigate(p){page=p;render();window.scrollTo(0,0)}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)navigate(b.dataset.page)});
+$('#content').addEventListener('click',e=>{const p=e.target.closest('[data-page-link]');if(p)return navigate(p.dataset.pageLink);const b=e.target.closest('[data-action]');if(!b)return;const {action,id}=b.dataset;handleAction(action,id)});
+$('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('mobile-open');
+$('#notifBtn').onclick=()=>toast('You’re all caught up. Notifications are demo-only.');
+$('#globalSearch').addEventListener('input',e=>{if(page!=='patients')return;const q=e.target.value.toLowerCase();const rows=db.patients.filter(p=>Object.values(p).join(' ').toLowerCase().includes(q));$('#patientsRows').innerHTML=patientRows(rows)});
+$('#content').addEventListener('input',e=>{if(e.target.id==='patientSearch'){$('#patientsRows').innerHTML=patientRows(db.patients.filter(p=>Object.values(p).join(' ').toLowerCase().includes(e.target.value.toLowerCase())))}if(e.target.id==='chartSearch')$('#chartBody').innerHTML=chartHTML(e.target.value);if(e.target.id==='treatmentSearch')$('#treatmentRows').innerHTML=treatmentRows(db.treatments.filter(t=>Object.values(t).join(' ').toLowerCase().includes(e.target.value.toLowerCase())));if(e.target.id==='invoiceSearch')filterInvoices()});
+$('#content').addEventListener('change',e=>{if(e.target.id==='patientStatus'){const s=e.target.value;$('#patientsRows').innerHTML=patientRows(db.patients.filter(p=>s==='All patients'||p.status===s))}if(e.target.id==='invoiceFilter')filterInvoices()});
+function filterInvoices(){let q=($('#invoiceSearch')?.value||'').toLowerCase(),s=$('#invoiceFilter')?.value||'All';$('#invoiceRows').innerHTML=invoiceRows(db.invoices.filter(i=>(s==='All'||invoiceStatus(i)===s)&&Object.values(i).join(' ').toLowerCase().includes(q)))}
+function handleAction(a,id){switch(a){
+case'new-patient':openModal('patient');break;case'edit-patient':openModal('patient',id);break;case'view-patient':showPatient(id);break;case'chart-pick':openModal('treatment');{const t=$('#modalBody [name=treatment]');if(t)t.value=id}break;case'view-ledger':showPatient(id,'ledger');break;
+case'new-appointment':openModal('appointment');break;case'view-appointment':showAppointment(id);break;case'cancel-appointment':if(confirm('Cancel this appointment?')){const x=db.appointments.find(a=>a.id===id);if(x)x.status='Cancelled';persist();render();toast('Appointment cancelled.')}break;
+case'new-treatment':openModal('treatment');break;case'view-treatment':showTreatment(id);break;case'new-invoice':openModal('invoice');break;case'view-invoice':showInvoice(id);break;case'pay-invoice':openModal('payment',id);break;
+case'new-doctor':openModal('doctor');break;case'edit-doctor':openModal('doctor',id);break;case'new-user':openModal('user');break;case'edit-user':openModal('user',id);break;
+case'cal-prev':calendarOffset--;render();break;case'cal-next':calendarOffset++;render();break;case'cal-today':calendarOffset=0;render();break;
+case'export':exportJSON();break;case'export-patients':exportCSV('patients',db.patients);break;case'export-treatments':exportCSV('treatments',db.treatments);break;case'export-invoices':exportCSV('invoices',db.invoices);break;
+case'reset-demo':if(confirm('Reset all locally saved data to the original demo records? This cannot be undone.')){db=JSON.parse(JSON.stringify(defaults));persist();render();toast('Demo data reset.')}break;
+}}
+function openModal(kind,id=null){modalKind=kind;modalEditId=id;const record=id?({patient:db.patients,appointment:db.appointments,treatment:db.treatments,invoice:db.invoices,doctor:db.doctors,user:db.users}[kind]||[]).find(x=>x.id===id):null;const titles={patient:record?'Edit patient':'Register patient',appointment:'Book appointment',treatment:'Add treatment record',invoice:'Create invoice',payment:'Record payment',doctor:record?'Edit dentist':'Add dentist',user:record?'Edit user':'Add user'};$('#modalTitle').textContent=titles[kind];$('#modalSave').style.display='';$('#modalCancel').textContent='Cancel';$('#modalSave').textContent=kind==='payment'?'Record payment':'Save record';$('#modalBody').innerHTML=formFor(kind,record,id);if(kind==='treatment'){const t=$('#modalBody [name=treatment]');if(t){t.setAttribute('list','chartList');t.placeholder='Choose from chart or type'}}$('#modalBackdrop').classList.add('open')}
+function field(label,name,value='',type='text',opts=null,full=false,required=true){let control;if(opts){control=`<select name="${name}" ${required?'required':''}>${opts.map(o=>`<option value="${safe(o)}" ${String(value)===String(o)?'selected':''}>${safe(o)}</option>`).join('')}</select>`}else if(type==='textarea'){control=`<textarea name="${name}" ${required?'required':''}>${safe(value)}</textarea>`}else{control=`<input name="${name}" type="${type}" value="${safe(value)}" ${required?'required':''} ${type==='number'?'min="0" step="any"':''}>`}return `<div class="form-field ${full?'full':''}"><label>${label}</label>${control}</div>`}
+function formFor(k,r,id){let patients=db.patients.map(p=>p.id+' — '+p.name);let doctors=db.doctors.map(d=>d.name);const pval=r?.patientId?(patients.find(x=>x.startsWith(r.patientId))||patients[0]):patients[0];
+if(k==='patient')return `<div class="patient-record-form">
+<div style="background:#eaf5ed;border:1px solid #d2e5d7;border-radius:10px;padding:14px 16px;margin-bottom:16px">
+<div style="font:bold 19px Georgia,serif;color:#173b31">SMILE n’ SHINE</div><div style="font:italic bold 12px Georgia,serif;color:#2c7566;margin-top:3px">Your Dental Care · Patient Work Record Form</div>
+<div style="max-width:180px;margin-top:12px">${field('Regd No. (5 digits)','regdNo',r?.regdNo||'','text',null,false,true)}<small style="color:#668174;font-size:11px">Enter exactly 5 digits.</small></div></div>
+<div class="form-grid">${field('Patient name','name',r?.name||'')}${field('Sex','gender',r?.gender||'','text',['Male','Female','Other','Prefer not to say'],false,true)}${field('Age','age',r?.age||'','number')}${field('Date of birth','dob',r?.dob||'','date',null,false,false)}${field('Address','address',r?.address||'','text',null,true,false)}${field('Telephone','telephone',r?.telephone||'','tel',null,false,false)}${field('Mobile / Cell','phone',r?.phone||'','tel')}${field('Email address','email',r?.email||'','email',null,false,false)}</div>
+<div class="form-grid" style="margin-top:18px">
+${field('Chief complaint','chiefComplaint',r?.chiefComplaint||'','textarea',null,true,false)}
+${field('On examination','examination',r?.examination||'','textarea',null,true,false)}
+${field('Current medication','medication',r?.medication||'','text',null,false,false)}
+${field('Drug allergy','allergy',r?.allergy||'','text',null,false,false)}
+${field('Diabetes','diabetes',r?.diabetes||'','text',['','No','Yes','Unknown'],false,false)}
+${field('Asthma','asthma',r?.asthma||'','text',['','No','Yes','Unknown'],false,false)}
+${field('Hepatitis','hepatitis',r?.hepatitis||'','text',['','No','Yes','Unknown'],false,false)}
+${field('Hypertension','hypertension',r?.hypertension||'','text',['','No','Yes','Unknown'],false,false)}
+${field('Bleeding disorder','bleeding',r?.bleeding||'','text',['','No','Yes','Unknown'],false,false)}
+${field('Tuberculosis','tuberculosis',r?.tuberculosis||'','text',['','No','Yes','Unknown'],false,false)}
+${field('Pregnancy (if applicable)','pregnancy',r?.pregnancy||'','text',['','No','Yes','Not applicable','Unknown'],false,false)}
+${field('Other medical history','otherHistory',r?.otherHistory||'','text',null,false,false)}
+${field('Diagnosis','diagnosis',r?.diagnosis||'','textarea',null,true,false)}
+${field('Treatment plan','treatmentPlan',r?.treatmentPlan||'','textarea',null,true,false)}
+${field('Blood group','blood',r?.blood||'Unknown','text',['Unknown','A+','A-','B+','B-','AB+','AB-','O+','O-'],false,false)}
+${field('Status','status',r?.status||'Active','text',['Active','Inactive'],false,false)}
+${field('Patient consent date','consentDate',r?.consentDate||iso(today),'date',null,false,false)}
+${field('Patient signature (type name)','patientSignature',r?.patientSignature||'','text',null,false,false)}
+</div>
+<div class="notice" style="margin-top:14px;margin-bottom:0">Consent: I have read and understood the treatment procedures and their cost. I wish to proceed with my dental treatment.</div></div>`;
+if(k==='appointment')return `<div class="form-grid">${field('Patient','patientId',pval,patients)}${field('Dentist','doctor',r?.doctor||doctors[0],doctors)}${field('Appointment date','date',r?.date||iso(today),'date')}${field('Start time','time',r?.time||'09:00','time')}${field('Visit type','type',r?.type||'Dental Checkup',['Dental Checkup','Teeth Cleaning','Tooth Filling','Root Canal Consultation','Orthodontic Consultation','Oral Examination','Oral Surgery Consultation','Follow-up'])}${field('Status','status',r?.status||'Confirmed',['Confirmed','Pending','Completed','Cancelled'])}${field('Notes','notes',r?.notes||'','textarea',null,true,false)}</div><div class="notice" style="margin-top:14px;margin-bottom:0">Demo limitation: this form does not yet validate dentist working hours or prevent overlapping appointments.</div>`;
+if(k==='treatment')return `<div class="form-grid">${field('Patient','patientId',pval,patients)}${field('Dentist','doctor',r?.doctor||doctors[0],doctors)}${field('Visit date','date',r?.date||iso(today),'date')}${field('Diagnosis','diagnosis',r?.diagnosis||'')}${field('Treatment / procedure','treatment',r?.treatment||'')}${field('Prescription (dentist-entered)','prescription',r?.prescription||'','text',null,true,false)}${field('Clinical notes','notes',r?.notes||'','textarea',null,true,false)}</div>`;
+if(k==='invoice')return `<div class="form-grid">${field('Patient','patientId',pval,patients)}${field('Invoice date','date',iso(today),'date')}${field('Description','description','','text',null,true)}${field('Amount (BDT)','amount','','number')}${field('Initial payment (BDT)','paid','0','number')}${field('Notes','notes','','textarea',null,true,false)}</div>`;
+if(k==='payment'){const inv=db.invoices.find(x=>x.id===id);return `<div class="profile-hero">${avatar(inv?.patient||'Patient')}<div><h3>${safe(inv?.patient||'Invoice')}</h3><p>${safe(id)} · Balance due ${money(Math.max(0,(inv?.amount||0)-(inv?.paid||0)))}</p></div></div><div class="form-grid">${field('Payment amount (BDT)','payment','','number')}${field('Payment method','method','Cash',['Cash','Card','Bank transfer','Mobile financial service'])}${field('Payment date','date',iso(today),'date')}</div><div class="notice" style="margin-top:14px;margin-bottom:0">This records a payment in the local demo only. No payment gateway is connected.</div>`}
+if(k==='doctor')return `<div class="form-grid">${field('Dentist name','name',r?.name||'')}${field('Specialty','specialty',r?.specialty||'General Dentistry',['General Dentistry','Orthodontics','Oral Surgery','Endodontics','Periodontics','Pediatric Dentistry'])}${field('Phone','phone',r?.phone||'','tel')}${field('Schedule','schedule',r?.schedule||'Sun–Thu · 9:00 AM–5:00 PM', 'text',null,true)}${field('Status','status',r?.status||'Active',['Active','Inactive'])}</div>`;
+if(k==='user')return `<div class="form-grid">${field('Full name','name',r?.name||'')}${field('Email','email',r?.email||'','email')}${field('Role','role',r?.role||'Receptionist',['Administrator','Dentist','Receptionist','Accountant'])}${field('Status','status',r?.status||'Active',['Active','Inactive'])}</div>`;
+return ''}
+$('#modalClose').onclick=$('#modalCancel').onclick=()=>$('#modalBackdrop').classList.remove('open');
+$('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')$('#modalBackdrop').classList.remove('open')});
+$('#modalForm').addEventListener('submit',e=>{e.preventDefault();if($('#modalSave').style.display==='none')return;const data=Object.fromEntries(new FormData(e.target).entries());if(modalKind==='patient'){const regd=String(data.regdNo||'');if(!/^\d{5}$/.test(regd)){toast('Regd No. must contain exactly 5 digits.');return;}const duplicate=db.patients.some(p=>p.regdNo===regd&&p.id!==modalEditId);if(duplicate){toast('This Regd No. is already in use.');return;}}saveRecord(modalKind,data,modalEditId)});
+function saveRecord(k,d,id){const get=arr=>arr.find(x=>x.id===id);if(k==='patient'){let old=get(db.patients);let x={...old,...d,id:old?.id||uid('PT'),date:old?.date||iso(today),age:Number(d.age)};if(old)Object.assign(old,x);else db.patients.push(x)}
+if(k==='appointment'){let p=patientById(d.patientId.split(' — ')[0]);if(!p){toast('Choose a valid patient.');return}let x={...d,patientId:p.id,patient:p.name,id:uid('AP')};db.appointments.push(x)}
+if(k==='treatment'){let p=patientById(d.patientId.split(' — ')[0]);if(!p){toast('Choose a valid patient.');return}db.treatments.push({...d,patientId:p.id,patient:p.name,id:uid('TR')})}
+if(k==='invoice'){let p=patientById(d.patientId.split(' — ')[0]);if(!p){toast('Choose a valid patient.');return}let amount=Number(d.amount),paid=Number(d.paid||0);if(amount<=0||paid>amount){toast('Enter a valid amount and payment not exceeding total.');return}db.invoices.push({...d,patientId:p.id,patient:p.name,id:uid('INV'),amount,paid});}
+if(k==='payment'){let inv=db.invoices.find(x=>x.id===id),pay=Number(d.payment);if(!inv||pay<=0||pay>inv.amount-inv.paid){toast('Payment must be positive and no greater than the balance.');return}inv.paid+=pay;inv.lastPayment={amount:pay,method:d.method,date:d.date};}
+if(k==='doctor'){let old=get(db.doctors),x={...old,...d,id:old?.id||uid('DR')};if(old)Object.assign(old,x);else db.doctors.push(x)}
+if(k==='user'){let old=get(db.users),x={...old,...d,id:old?.id||uid('US')};if(old)Object.assign(old,x);else db.users.push(x)}
+persist();$('#modalBackdrop').classList.remove('open');render();toast(({patient:id?'Patient updated':'Patient registered',appointment:'Appointment saved',treatment:'Treatment record saved',invoice:'Invoice created',payment:'Payment recorded',doctor:'Dentist profile saved',user:'User record saved'})[k]||'Saved successfully.')}
+
+/* ===== Treatment chart (names only, no amounts) ===== */
+const TREATMENT_CHART=[
+ {cat:'Consultation',items:['Consultation']},
+ {cat:'Scaling',items:['Scaling']},
+ {cat:'Polishing',items:['Polishing']},
+ {cat:'Tooth Whitening',items:['Tooth Whitening (Both Jaw)']},
+ {cat:'Filling / tooth',items:['Zinc Oxide Eugenol Filling','Zinc Oxide Eugenol + Ca(OH)2','Silver Amalgam','Autocured Glass Ionomer','Light Cured Glass Ionomer','Light Cured Composite','Median Diastema','Miracle Mix']},
+ {cat:'Root Canal Treatment / tooth',items:['Baby Tooth Pulpectomy','Baby Tooth Pulpotomy','Permanent Tooth (1-7)','Wisdom Tooth','RCT with Endomotor']},
+ {cat:'Crown or Cap',items:['Porcelain Crown','Porcelain Crown – Wisdom Tooth','Porcelain Crown with Pin or Post Retention','Porcelain Crown with Cast Core','Zirconium Crown','Temporary Crown','Crown Removal (per tooth)']},
+ {cat:'Extraction',items:['Milk Tooth (per tooth)','Anterior Tooth (1-5)','Posterior Tooth (6-7)','Wisdom (8) Tooth Normal','Surgical Extraction']},
+ {cat:'Denture or Artificial Tooth',items:['Acrylic','Flexible Denture','Complete Denture (28 Teeth)']},
+ {cat:'Surgical Procedure',items:['Operculectomy (per tooth)','Apicectomy with RCT','Pocket Curettage (per tooth)','Abscess Drainage','Cyst Enucleation']},
+ {cat:'Orthodontic Treatment',items:['Removal','Fixed Braces','Retainer (Both Jaw)']},
+ {cat:'Implant (per tooth) – Osstem South Korea',items:['PFM','Zr']}
+];
+const chartLabel=(c,i)=>c.items.length===1&&c.items[0]===c.cat?i:`${c.cat.split(' /')[0].split(' (')[0]} – ${i}`;
+const chartFlat=()=>TREATMENT_CHART.flatMap(c=>c.items.map(i=>chartLabel(c,i)));
+function chartHTML(q=''){q=q.toLowerCase();const cats=TREATMENT_CHART.map((c,n)=>({c,n,items:c.items.filter(i=>(c.cat+' '+i).toLowerCase().includes(q))})).filter(x=>x.items.length);
+return cats.length?`<div class="chart-grid">${cats.map(x=>`<div class="chart-cat"><h3><span>${x.n+1}</span>${safe(x.c.cat)}</h3>${x.items.map(i=>`<button type="button" class="chart-item" data-action="chart-pick" data-id="${safe(chartLabel(x.c,i))}">${safe(i)}</button>`).join('')}</div>`).join('')}</div>`:'<div class="empty">No treatment matches your search.</div>'}
+/* ===== Treatment & Payment Ledger (like the paper card) ===== */
+let ledgerEditId=null;
+const ledgerDate=s=>{if(!s)return'—';const [y,m,d]=s.split('-');return `${d}-${m}-${y.slice(2)}`};
+const lgNum=v=>Number(v||0);
+function ledgerOf(p){if(!p.ledger||!Array.isArray(p.ledger.rows))p.ledger={rows:[]};return p.ledger}
+function ledgerTotals(p){const rows=ledgerOf(p).rows;const total=rows.reduce((a,r)=>a+lgNum(r.amount),0),disc=rows.reduce((a,r)=>a+lgNum(r.discount),0),paid=rows.reduce((a,r)=>a+lgNum(r.paid),0);return{total,disc,paid,due:total-disc-paid}}
+function ledgerHTML(p){const L=ledgerOf(p),t=ledgerTotals(p),e=L.rows.find(r=>r.id===ledgerEditId)||{};
+const rows=L.rows.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(r=>{const bal=lgNum(r.amount)-lgNum(r.discount)-lgNum(r.paid);return `<tr><td>${ledgerDate(r.date)}</td><td class="l">${safe(r.treatment)}</td><td>${lgNum(r.discount)?`${lgNum(r.amount).toLocaleString()} − ${lgNum(r.discount).toLocaleString()}`:lgNum(r.amount).toLocaleString()}</td><td>${lgNum(r.paid).toLocaleString()}</td><td>${bal<=0?'<span class="status s-paid">Paid</span>':'<strong style="color:var(--red)">'+bal.toLocaleString()+'</strong>'}</td><td class="l">${safe(r.remarks||'')}</td><td><div style="display:flex;gap:4px;justify-content:center"><button type="button" class="btn btn-outline btn-sm" data-ledger="edit" data-id="${safe(r.id)}">Edit</button><button type="button" class="btn btn-danger btn-sm" data-ledger="delete" data-id="${safe(r.id)}">✕</button></div></td></tr>`}).join('');
+return `<div class="ledger-head"><div><small>Total Cost</small><strong>${money(t.total)}</strong></div><div><small>Discount</small><strong>${money(t.disc)}</strong></div><div><small>Payment</small><strong>${money(t.paid)}</strong></div><div class="due"><small>Balance Due</small><strong>${money(t.due)}</strong></div></div>
+<div class="ledger-wrap"><table class="ledger-table"><thead><tr><th style="width:84px">Date</th><th>Treatment Done</th><th style="width:120px">Amount</th><th style="width:80px">Paid</th><th style="width:90px">Balance</th><th>Remarks</th><th style="width:110px"></th></tr></thead><tbody>${rows||'<tr><td colspan="7"><div class="empty">No treatment entries yet. Add the first one below.</div></td></tr>'}</tbody>${L.rows.length?`<tfoot><tr><td colspan="2" style="text-align:right">Total</td><td>${t.total.toLocaleString()}${t.disc?' − '+t.disc.toLocaleString():''}</td><td>${t.paid.toLocaleString()}</td><td>${t.due<=0?'Paid':t.due.toLocaleString()}</td><td colspan="2"></td></tr></tfoot>`:''}</table></div>
+<div class="ledger-add"><div><label>Date</label><input type="date" id="lgDate" value="${safe(e.date||iso(today))}"></div><div><label>Treatment done</label><input id="lgTreat" list="chartList" placeholder="Choose from chart or type" value="${safe(e.treatment||'')}"></div><div><label>Amount</label><input type="number" min="0" step="any" id="lgAmt" value="${safe(e.amount??'')}"></div><div><label>Discount</label><input type="number" min="0" step="any" id="lgDisc" value="${safe(e.discount||'')}"></div><div><label>Paid</label><input type="number" min="0" step="any" id="lgPaid" value="${safe(e.paid??'')}"></div><div><label>Remarks</label><input id="lgRemarks" value="${safe(e.remarks||'')}"></div></div>
+<div class="ledger-actions">${ledgerEditId?'<button type="button" class="btn btn-outline btn-sm" data-ledger="cancel">Cancel edit</button>':''}<button type="button" class="btn btn-primary btn-sm" data-ledger="save">${ledgerEditId?'Update entry':'＋ Add entry'}</button></div>`}
+function refreshLedger(){$('#patientProfileBody').innerHTML=ledgerHTML(patientById(activePatient))}
+$('#modalBody').addEventListener('click',e=>{const b=e.target.closest('[data-ledger]');if(!b)return;const p=patientById(activePatient);if(!p)return;const L=ledgerOf(p),act=b.dataset.ledger;
+if(act==='edit'){ledgerEditId=b.dataset.id;refreshLedger();return}
+if(act==='cancel'){ledgerEditId=null;refreshLedger();return}
+if(act==='delete'){if(confirm('Delete this ledger entry?')){L.rows=L.rows.filter(r=>r.id!==b.dataset.id);ledgerEditId=null;persist();refreshLedger();toast('Entry deleted.')}return}
+if(act==='save'){const row={date:$('#lgDate').value,treatment:$('#lgTreat').value.trim(),amount:lgNum($('#lgAmt').value),discount:lgNum($('#lgDisc').value),paid:lgNum($('#lgPaid').value),remarks:$('#lgRemarks').value.trim()};
+if(!row.date||!row.treatment){toast('Date and treatment are required.');return}
+if(row.amount<0||row.discount<0||row.paid<0){toast('Amounts cannot be negative.');return}
+if(row.discount>row.amount){toast('Discount cannot exceed the amount.');return}
+if(row.paid>row.amount-row.discount){toast('Paid cannot exceed amount after discount.');return}
+if(ledgerEditId){const r=L.rows.find(x=>x.id===ledgerEditId);if(r)Object.assign(r,row)}else L.rows.push({id:uid('LG'),...row});
+const wasEdit=!!ledgerEditId;ledgerEditId=null;persist();refreshLedger();toast(wasEdit?'Entry updated.':'Entry added.')}});
+$('#chartList').innerHTML=chartFlat().map(v=>`<option value="${safe(v)}">`).join('');
+const API_BASE_URL = 'http://127.0.0.1:5000';
+
+async function loadPatientsFromBackend() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/patients`);
+    const payload = await response.json();
+
+    if (!response.ok || !payload.success) {
+      throw new Error(payload.message || 'Failed to load patients.');
+    }
+
+    const existingLedgers = new Map(
+      (db.patients || []).map(p => [p.id, p.ledger])
+    );
+
+    db.patients = (payload.data || []).map(patient => ({
+      ...patient,
+      ledger: existingLedgers.get(patient.id) || { rows: [] }
+    }));
+
+    render();
+  } catch (err) {
+    console.error('Error loading patients:', err);
+    toast('Could not load patient records from backend API.');
+    render();
+  }
+}
+function filterRecordsList(items = [], query = '', extraPredicate = null) {
+  const q = String(query || '').trim().toLowerCase();
+  return (items || []).filter(item => {
+    const matchesQuery = !q || Object.values(item || {}).some(val => {
+      if (val === null || val === undefined || typeof val === 'object') return false;
+      return String(val).toLowerCase().includes(q);
+    });
+    if (!matchesQuery) return false;
+    return typeof extraPredicate === 'function' ? extraPredicate(item) : true;
+  });
+}
+
+function openPrintableDocument(title, subtitle, rowsHtml = '') {
+  const printWindow = window.open('', '_blank', 'width=820,height=650');
+  if (!printWindow) {
+    toast('Please allow pop-ups in your browser to print.');
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <title>${safe(title)} - SMILE n' SHINE</title>
+      <style>
+        body { font-family: Arial, sans-serif; padding: 28px; color: #1e293b; }
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #0f766e; padding-bottom: 12px; margin-bottom: 20px; }
+        .clinic { font-size: 22px; font-weight: 700; color: #0f766e; }
+        .meta { font-size: 13px; color: #475569; text-align: right; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 14px; }
+        th { background: #f1f5f9; }
+        .footer { margin-top: 28px; font-size: 12px; color: #64748b; text-align: center; }
+        @media print { .no-print { display: none; } }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <div>
+          <div class="clinic">SMILE n’ SHINE Dental Care</div>
+          <div>${safe(title)}</div>
+        </div>
+        <div class="meta">
+          <div>${safe(subtitle || '')}</div>
+          <div>Printed: ${new Date().toLocaleString()}</div>
+        </div>
+      </div>
+      ${rowsHtml}
+      <div class="footer">Generated by SMILE n’ SHINE Management System</div>
+      <script>window.onload = () => { window.print(); };<\/script>
+    </body>
+    </html>
+  `);
+  printWindow.document.close();
+}
+
+function printInvoiceReceipt(invoice) {
+  if (!invoice) return;
+
+  const totalVal = Number(invoice.totalAmount ?? invoice.total_amount ?? invoice.amount ?? 0);
+  const paidVal = Number(invoice.paidAmount ?? invoice.paid_amount ?? invoice.paid ?? 0);
+  const dueVal = Number(
+    invoice.dueAmount ?? invoice.due_amount ?? invoice.balance ?? Math.max(0, totalVal - paidVal)
+  );
+  const invCode = invoice.id || invoice.invoice_code || invoice.code || '';
+  const patientName = invoice.patientName || invoice.patient_name || '';
+  const patientId = invoice.patientId || invoice.patient_code || invoice.patient_id || '';
+  const statusVal = invoice.status || invoice.payment_status || '';
+  const dateVal = invoice.date || invoice.invoice_date || '';
+
+  const html = `
+    <table>
+      <tr><th>Invoice Code</th><td>${safe(invCode)}</td></tr>
+      <tr><th>Patient</th><td>${safe(patientName)} (${safe(patientId)})</td></tr>
+      <tr><th>Description</th><td>${safe(invoice.description || '')}</td></tr>
+      <tr><th>Total Amount</th><td>${totalVal.toFixed(2)}</td></tr>
+      <tr><th>Paid Amount</th><td>${paidVal.toFixed(2)}</td></tr>
+      <tr><th>Due Amount</th><td>${dueVal.toFixed(2)}</td></tr>
+      <tr><th>Payment Status</th><td>${safe(statusVal)}</td></tr>
+      <tr><th>Date</th><td>${safe(dateVal)}</td></tr>
+    </table>
+  `;
+  openPrintableDocument('Billing Receipt', `Invoice #${invCode}`, html);
+}
+// ... Search, Filter & Print Helpers এর নিচে এখানে বসান ...
+
+  // --- শেষ ধাপ: Central Sync, Cache Clear & Startup ---
+  async function syncAllFromBackend() {
+    const loaders = [
+      loadPatientsFromBackend,
+      loadDentistsFromBackend,
+      loadAppointmentsFromBackend,
+      loadTreatmentCatalogFromBackend,
+      loadTreatmentsFromBackend,
+      loadPrescriptionsFromBackend,
+      loadInvoicesFromBackend,
+      loadDashboardStatsFromBackend
+    ];
+
+    for (const fn of loaders) {
+      if (typeof fn === 'function') {
+        try {
+          await fn();
+        } catch (err) {
+          console.warn(`Sync warning in ${fn.name}:`, err);
+        }
+      }
+    }
+  }
+
+  function clearLocalDemoCache() {
+    try {
+      Object.keys(localStorage).forEach(key => {
+        if (key.toLowerCase().includes('smile') || key.toLowerCase().includes('dental')) {
+          localStorage.removeItem(key);
+        }
+      });
+      toast('Local cache cleared. Syncing fresh data from database...');
+      syncAllFromBackend();
+    } catch (err) {
+      console.error('Cache clear error:', err);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (typeof render === 'function') {
+      render();
+    }
+    syncAllFromBackend();
+  });
+function showPatient(id, tab = 'overview') {
+  const p = db.patients.find(x => String(x.id) === String(id));
+  if (!p) {
+    toast('Patient record not found.');
+    return;
+  }
+  activePatient = p.id;
+  modalKind = 'view';
+  ledgerEditId = null;
+  $('#modalTitle').textContent = tab === 'ledger' ? 'Patient treatment ledger' : 'Patient profile';
+  $('#modalSave').style.display = 'none';
+  $('#modalCancel').textContent = 'Close';
+  $('#modalBody').innerHTML = `
+    <div class="profile-hero">
+      ${avatar(p.name)}
+      <div>
+        <h3>${safe(p.name)}</h3>
+        <p>${safe(p.id)} · ${safe(p.phone)}</p>
+      </div>
+      <div style="margin-left:auto">${badge(p.status)}</div>
+    </div>
+    <div class="pill-tabs">
+      ${[['overview','Overview'],['history','Medical history'],['visits','Visits & billing'],['ledger','Treatment ledger']]
+        .map(([k,l]) => `<button type="button" class="${k===tab?'active':''}" data-profile-tab="${k}">${l}</button>`).join('')}
+    </div>
+    <div id="patientProfileBody">${profileTab(p, tab)}</div>
+  `;
+  $('#modalBackdrop').classList.add('open');
+}
+
+function profileTab(p, t) {
+  if (t === 'ledger') return ledgerHTML(p);
+  if (t === 'history') {
+    return `<div class="info-card"><h3>Medical history & alerts</h3><p style="font-size:12px;line-height:1.7">${safe(p.history || 'No history entered.')}</p><div class="info-row"><span>Blood group</span><strong>${safe(p.blood || 'Not recorded')}</strong></div><div class="info-row"><span>Gender</span><strong>${safe(p.gender || 'Not recorded')}</strong></div></div>`;
+  }
+  if (t === 'visits') {
+    const ts = db.treatments.filter(x => String(x.patientId) === String(p.id));
+    const ins = db.invoices.filter(x => String(x.patientId) === String(p.id));
+    return `<h3 style="font-size:13px">Treatment records (${ts.length})</h3>${ts.map(x => `<div class="info-row"><span>${fmtDate(x.date)} · ${safe(x.treatment)}</span><strong>${safe(x.diagnosis)}</strong></div>`).join('') || '<p class="muted">No treatment records.</p>'}<h3 style="font-size:13px;margin-top:20px">Invoices (${ins.length})</h3>${ins.map(x => `<div class="info-row"><span>${safe(x.id)} · ${fmtDate(x.date)}</span><strong>${money(x.amount)} · ${invoiceStatus(x)}</strong></div>`).join('') || '<p class="muted">No invoices.</p>'}`;
+  }
+  return `<div class="page-grid"><div class="info-card"><h3>Contact details</h3><div class="info-row"><span>Phone</span><strong>${safe(p.phone)}</strong></div><div class="info-row"><span>Email</span><strong>${safe(p.email || '—')}</strong></div><div class="info-row"><span>Age</span><strong>${safe(p.age || '—')}</strong></div></div><div class="info-card"><h3>Patient details</h3><div class="info-row"><span>Registered</span><strong>${fmtDate(p.date)}</strong></div><div class="info-row"><span>Blood group</span><strong>${safe(p.blood || '—')}</strong></div><div class="info-row"><span>Gender</span><strong>${safe(p.gender || '—')}</strong></div></div></div>`;
+}
+</script>
+
+$('#chartList').innerHTML = chartFlat().map(v => `<option value="${safe(v)}">`).join('');
+render();
+loadPatientsFromBackend();
+loadDentistsFromBackend();
+loadAppointmentsFromBackend();
+loadTreatmentCatalogFromBackend();
+loadTreatmentsFromBackend();
+loadPrescriptionsFromBackend();
+loadInvoicesFromBackend();
+loadDashboardStatsFromBackend();
+</script>
+</body>
+</html>
